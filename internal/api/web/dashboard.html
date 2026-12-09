@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{.CSRF}}">
+  <title>Request Engine</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark small" aria-hidden="true">RE</span><div><strong>Request Engine</strong><small>Local execution console</small></div></div>
+      <div class="top-actions"><span class="connection-label"><span class="dot"></span>Private session</span><button class="button subtle" id="logout" type="button">Log out</button></div>
+    </header>
+    <section class="panel composer" aria-labelledby="request-title">
+      <div class="section-heading"><div><p class="eyebrow">NEW EXECUTION</p><h1 id="request-title">Prepare a request</h1></div><div class="defaults">{{.WarmupDelayMS}}ms wait <span>·</span> {{.ExecutionDurationMS}}ms execution window</div></div>
+      <div id="execution-config" data-max-requests="{{.MaxRequests}}" data-max-rate="{{.MaxRequestsPerSecond}}" data-duration-ms="{{.ExecutionDurationMS}}" data-warmup-ms="{{.WarmupDelayMS}}">
+        <div class="config-grid">
+          <label class="config-field" for="interval-ms">Interval (milliseconds)<input id="interval-ms" type="number" inputmode="numeric" min="{{.MinIntervalMS}}" max="{{.MaxIntervalMS}}" step="1" value="{{.DefaultIntervalMS}}" required></label>
+          <label class="config-field" for="requests-per-batch">Requests per batch<input id="requests-per-batch" type="number" inputmode="numeric" min="1" max="{{.MaxParallelRequests}}" step="1" value="{{.DefaultParallelRequests}}" required></label>
+        </div>
+        <p class="expected-count" id="expected-count" aria-live="polite">Expected requests: {{.DefaultExpectedRequests}}</p>
+      </div>
+      <label class="field-label" for="curl-command">cURL command</label>
+      <textarea id="curl-command" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a multiline cURL command here"></textarea>
+      <div class="composer-footer">
+        <p class="helper">Multiline commands, headers, cookies, tokens, and JSON bodies are supported.</p>
+        <div class="button-row"><button class="button subtle" id="clear" type="button">Clear</button><button class="button danger" id="stop" type="button" disabled>Stop</button><button class="button primary" id="execute" type="button">Execute</button></div>
+      </div>
+    </section>
+    <section class="panel run-panel" aria-labelledby="run-title">
+      <div class="run-heading"><div><p class="eyebrow">LIVE STATUS</p><h2 id="run-title">Execution</h2><p class="execution-id" id="execution-id" aria-live="polite">No execution started</p></div><span class="status-pill idle" id="phase-pill">Idle</span></div>
+      <p class="status-message" id="status-message" role="status" aria-live="polite">Ready for a cURL command.</p>
+      <div class="progress-track" role="progressbar" aria-label="Execution progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-meta"><span id="progress-label">0 of {{.DefaultExpectedRequests}} requests</span><span id="countdown"></span></div>
+    </section>
+    <section class="results" id="results" hidden aria-labelledby="results-title">
+      <div class="results-heading"><div><p class="eyebrow">MEASURED OUTPUT</p><h2 id="results-title">Results</h2></div><span class="muted" id="result-protocol"></span></div>
+      <div class="metric-grid" id="metric-grid"></div>
+      <section class="panel compact-panel"><div class="table-heading"><h3>HTTP status distribution</h3></div><p class="status-distribution" id="status-distribution">No responses yet.</p></section>
+      <section class="panel table-panel"><div class="table-heading"><div><h3>Request results</h3><span class="muted" id="request-count"></span></div></div><div class="table-scroll"><table><thead><tr><th>Request</th><th>Batch</th><th>HTTP</th><th>Latency</th><th>Connection</th><th>Error</th></tr></thead><tbody id="request-rows"></tbody></table></div></section>
+    </section>
+    <footer class="footer-note">Requests run only on the Go backend and are restricted by its destination allowlist.</footer>
+  </main>
+</body>
+</html>

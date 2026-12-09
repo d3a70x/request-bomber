@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{.CSRF}}">
+  <title>Sign in · Request Engine</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="brand-mark" aria-hidden="true">RE</div>
+    <p class="eyebrow">LOCAL REQUEST ENGINE</p>
+    <h1>Sign in</h1>
+    <p class="muted">Use your administrator credentials to continue.</p>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p class="form-error" id="login-error" role="alert" aria-live="polite"></p>
+      <button class="button primary full" type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

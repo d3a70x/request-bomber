@@ -1,0 +1,10 @@
+.git
+.github
+.codex
+.env
+.env.*
+tmp
+dist
+coverage.out
+*.test
+*.prof

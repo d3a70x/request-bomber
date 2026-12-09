@@ -1,0 +1,11 @@
+services:
+  request-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      REQUEST_ENGINE_ADMIN_USERNAME: ${REQUEST_ENGINE_ADMIN_USERNAME:-admin}
+      REQUEST_ENGINE_ADMIN_PASSWORD: ${REQUEST_ENGINE_ADMIN_PASSWORD:?Set REQUEST_ENGINE_ADMIN_PASSWORD in the environment or .env}
+    ports:
+      - "127.0.0.1:${REQUEST_ENGINE_HOST_PORT:-8000}:8080"
+    restart: unless-stopped
