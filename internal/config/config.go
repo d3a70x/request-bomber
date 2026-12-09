@@ -65,9 +65,6 @@ func (l Limits) ValidateURL(ctx context.Context, u *url.URL, cache *dns.Cache) (
 		return nil, 0, errors.New("destination URL is required")
 	}
 	host := normalizeHost(u.Hostname())
-	if _, ok := l.AllowedHosts[host]; !ok {
-		return nil, 0, fmt.Errorf("destination host %q is not authorized", host)
-	}
 	if ip := net.ParseIP(host); ip != nil {
 		if !l.allowedIP(ip) {
 			return nil, 0, fmt.Errorf("destination IP %q is outside the authorized address ranges", host)
