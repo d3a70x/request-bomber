@@ -48,12 +48,6 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
-	} else if env := os.Getenv("REQUEST_ENGINE_ALLOWED_HOSTS"); env != "" {
-		var err error
-		limits.AllowedHosts, err = config.LoadAllowedHosts(env)
-		if err != nil {
-			log.Fatal(err)
-		}
 	}
 	cidrs := *cidrsFlag
 	if cidrs == "" {

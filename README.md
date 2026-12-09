@@ -65,6 +65,11 @@ export REQUEST_ENGINE_ADMIN_PASSWORD='choose-a-local-password'
 docker compose up --build
 ```
 
+Set `REQUEST_ENGINE_ALLOWED_HOSTS` to the exact comma-separated destination
+hostnames you need. Docker Compose passes this setting into the container; if it
+is unset, only localhost destinations are authorized. Restart the service after
+changing it.
+
 Run the stack in the background and follow the API logs with:
 
 ```bash

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"net"
 	"net/url"
-	"os"
 	"strings"
 	"time"
 
@@ -88,9 +87,6 @@ func (l Limits) ValidateURL(ctx context.Context, u *url.URL, cache *dns.Cache) (
 		}
 	}
 	return ips, d, nil
-}
-func AllowedHostsFromEnv() (map[string]struct{}, error) {
-	return LoadAllowedHosts(os.Getenv("REQUEST_ENGINE_ALLOWED_HOSTS"))
 }
 func normalizeHost(h string) string {
 	return strings.TrimSuffix(strings.ToLower(strings.TrimSpace(h)), ".")
